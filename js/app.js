@@ -89,3 +89,20 @@ listaProductosEl.addEventListener("click", function (evento) {
     eliminarProducto(id);
   }
 });
+
+// Guarda el ID del producto que se está editando (null si es registro nuevo)
+let idEnEdicion = null;
+
+// Delegación de eventos para los botones de editar
+listaProductosEl.addEventListener("click", function (evento) {
+  if (evento.target.classList.contains("btn-editar")) {
+    const id = Number(evento.target.dataset.id);
+    const producto = productos.find(producto => producto.id === id);
+
+    inputNombreEl.value = producto.nombre;
+    inputPrecioEl.value = producto.precio;
+    inputCantidadEl.value = producto.cantidad;
+
+    idEnEdicion = id;
+  }
+});
