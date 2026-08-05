@@ -98,7 +98,11 @@ formProductoEl.addEventListener("submit", function (evento) {
 listaProductosEl.addEventListener("click", function (evento) {
   if (evento.target.classList.contains("btn-eliminar")) {
     const id = Number(evento.target.dataset.id);
-    eliminarProducto(id);
+    const confirmar = confirm("¿Seguro que deseas eliminar este producto?");
+
+    if (confirmar) {
+      eliminarProducto(id);
+    }
   }
 });
 
