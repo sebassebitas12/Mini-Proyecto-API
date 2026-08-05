@@ -29,3 +29,16 @@ function renderizarProductos() {
 }
 
 renderizarProductos();
+
+// Agrega un nuevo producto al arreglo
+function agregarProducto(nombre, precio, cantidad) {
+  const nuevoProducto = {
+    id: Date.now(),
+    nombre,
+    precio,
+    cantidad
+  };
+
+  productos.push(nuevoProducto);
+  renderizarProductos();
+}
