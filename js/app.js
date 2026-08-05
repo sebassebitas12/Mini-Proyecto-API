@@ -23,7 +23,11 @@ function renderizarProductos() {
 
   productos.forEach(producto => {
     const li = document.createElement("li");
-    li.textContent = `${producto.nombre} - ₡${producto.precio} (Cantidad: ${producto.cantidad})`;
+    li.innerHTML = `
+      ${producto.nombre} - ₡${producto.precio} (Cantidad: ${producto.cantidad})
+      <button class="btn-editar" data-id="${producto.id}">Editar</button>
+      <button class="btn-eliminar" data-id="${producto.id}">Eliminar</button>
+    `;
     listaProductosEl.appendChild(li);
   });
 }
