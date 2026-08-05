@@ -13,12 +13,14 @@ const formProductoEl = document.getElementById("form-producto");
 const inputNombreEl = document.getElementById("input-nombre");
 const inputPrecioEl = document.getElementById("input-precio");
 const inputCantidadEl = document.getElementById("input-cantidad");
+const contadorProductosEl = document.getElementById("contador-productos");
 
 // Guarda el ID del producto que se está editando (null si es registro nuevo)
 let idEnEdicion = null;
 
 // Renderiza la lista de productos en pantalla
 function renderizarProductos() {
+  contadorProductosEl.textContent = `Total de productos: ${productos.length}`;
   listaProductosEl.innerHTML = "";
 
   if (productos.length === 0) {
@@ -94,28 +96,22 @@ formProductoEl.addEventListener("submit", function (evento) {
   formProductoEl.reset();
 });
 
-// Delegación de eventos para los botones de eliminar
+// Delegación de eventos para los botones de la lista (editar y eliminar)
 listaProductosEl.addEventListener("click", function (evento) {
-  if (evento.target.classList.contains("btn-eliminar")) {
-    const id = Number(evento.target.dataset.id);
-    const confirmar = confirm("¿Seguro que deseas eliminar este producto?");
+  const id = Number(evento.target.dataset.id);
 
+  if (evento.target.classList.contains("btn-eliminar")) {
+    const confirmar = confirm("¿Seguro que deseas eliminar este producto?");
     if (confirmar) {
       eliminarProducto(id);
     }
   }
-});
 
-// Delegación de eventos para los botones de editar
-listaProductosEl.addEventListener("click", function (evento) {
   if (evento.target.classList.contains("btn-editar")) {
-    const id = Number(evento.target.dataset.id);
     const producto = productos.find(producto => producto.id === id);
-
     inputNombreEl.value = producto.nombre;
     inputPrecioEl.value = producto.precio;
     inputCantidadEl.value = producto.cantidad;
-
     idEnEdicion = id;
   }
 });
