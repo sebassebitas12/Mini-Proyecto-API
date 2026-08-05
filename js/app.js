@@ -6,6 +6,11 @@ let productos = [
 ];
 // Selección de elementos del DOM
 const listaProductosEl = document.getElementById("lista-productos");
+// Selección de elementos del formulario
+const formProductoEl = document.getElementById("form-producto");
+const inputNombreEl = document.getElementById("input-nombre");
+const inputPrecioEl = document.getElementById("input-precio");
+const inputCantidadEl = document.getElementById("input-cantidad");
 
 // Renderiza la lista de productos en pantalla
 function renderizarProductos() {
