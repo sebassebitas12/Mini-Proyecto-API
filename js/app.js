@@ -51,5 +51,10 @@ formProductoEl.addEventListener("submit", function (evento) {
   const precio = Number(inputPrecioEl.value);
   const cantidad = Number(inputCantidadEl.value);
 
+    if (nombre === "" || precio <= 0 || cantidad <= 0) {
+    alert("Por favor completa todos los campos con valores válidos.");
+    return;
+  }
+
   agregarProducto(nombre, precio, cantidad);
 });
