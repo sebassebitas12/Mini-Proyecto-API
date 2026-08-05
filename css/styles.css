@@ -30,3 +30,15 @@ main {
   margin: 2rem auto;
   padding: 0 1rem;
 }
+
+#list-section ul {
+  list-style: none;
+}
+
+#list-section li {
+  background-color: white;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+}
