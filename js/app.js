@@ -13,12 +13,14 @@ const formProductoEl = document.getElementById("form-producto");
 const inputNombreEl = document.getElementById("input-nombre");
 const inputPrecioEl = document.getElementById("input-precio");
 const inputCantidadEl = document.getElementById("input-cantidad");
+const contadorProductosEl = document.getElementById("contador-productos");
 
 // Guarda el ID del producto que se está editando (null si es registro nuevo)
 let idEnEdicion = null;
 
 // Renderiza la lista de productos en pantalla
 function renderizarProductos() {
+  contadorProductosEl.textContent = `Total de productos: ${productos.length}`;
   listaProductosEl.innerHTML = "";
 
   if (productos.length === 0) {
