@@ -46,6 +46,11 @@ function agregarProducto(nombre, precio, cantidad) {
   productos.push(nuevoProducto);
   renderizarProductos();
 }
+// Elimina un producto del arreglo por su ID
+function eliminarProducto(id) {
+  productos = productos.filter(producto => producto.id !== id);
+  renderizarProductos();
+}
 
 // Captura el envío del formulario para registrar un producto
 formProductoEl.addEventListener("submit", function (evento) {
