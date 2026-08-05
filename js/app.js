@@ -6,6 +6,11 @@ let productos = [
 ];
 // Selección de elementos del DOM
 const listaProductosEl = document.getElementById("lista-productos");
+// Selección de elementos del formulario
+const formProductoEl = document.getElementById("form-producto");
+const inputNombreEl = document.getElementById("input-nombre");
+const inputPrecioEl = document.getElementById("input-precio");
+const inputCantidadEl = document.getElementById("input-cantidad");
 
 // Renderiza la lista de productos en pantalla
 function renderizarProductos() {
@@ -24,3 +29,33 @@ function renderizarProductos() {
 }
 
 renderizarProductos();
+
+// Agrega un nuevo producto al arreglo
+function agregarProducto(nombre, precio, cantidad) {
+  const nuevoProducto = {
+    id: Date.now(),
+    nombre,
+    precio,
+    cantidad
+  };
+
+  productos.push(nuevoProducto);
+  renderizarProductos();
+}
+
+// Captura el envío del formulario para registrar un producto
+formProductoEl.addEventListener("submit", function (evento) {
+  evento.preventDefault();
+
+  const nombre = inputNombreEl.value;
+  const precio = Number(inputPrecioEl.value);
+  const cantidad = Number(inputCantidadEl.value);
+
+    if (nombre === "" || precio <= 0 || cantidad <= 0) {
+    alert("Por favor completa todos los campos con valores válidos.");
+    return;
+  }
+
+  agregarProducto(nombre, precio, cantidad);
+  formProductoEl.reset();
+});
