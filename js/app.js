@@ -57,4 +57,5 @@ formProductoEl.addEventListener("submit", function (evento) {
   }
 
   agregarProducto(nombre, precio, cantidad);
+  formProductoEl.reset();
 });
