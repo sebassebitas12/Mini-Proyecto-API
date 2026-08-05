@@ -68,3 +68,11 @@ formProductoEl.addEventListener("submit", function (evento) {
   agregarProducto(nombre, precio, cantidad);
   formProductoEl.reset();
 });
+
+// Delegación de eventos para los botones de eliminar
+listaProductosEl.addEventListener("click", function (evento) {
+  if (evento.target.classList.contains("btn-eliminar")) {
+    const id = Number(evento.target.dataset.id);
+    eliminarProducto(id);
+  }
+});
