@@ -11,6 +11,11 @@ const listaProductosEl = document.getElementById("lista-productos");
 function renderizarProductos() {
   listaProductosEl.innerHTML = "";
 
+  if (productos.length === 0) {
+    listaProductosEl.innerHTML = "<li>No hay productos registrados.</li>";
+    return;
+  }
+
   productos.forEach(producto => {
     const li = document.createElement("li");
     li.textContent = `${producto.nombre} - ₡${producto.precio} (Cantidad: ${producto.cantidad})`;
