@@ -42,3 +42,14 @@ function agregarProducto(nombre, precio, cantidad) {
   productos.push(nuevoProducto);
   renderizarProductos();
 }
+
+// Captura el envío del formulario para registrar un producto
+formProductoEl.addEventListener("submit", function (evento) {
+  evento.preventDefault();
+
+  const nombre = inputNombreEl.value;
+  const precio = Number(inputPrecioEl.value);
+  const cantidad = Number(inputCantidadEl.value);
+
+  agregarProducto(nombre, precio, cantidad);
+});
