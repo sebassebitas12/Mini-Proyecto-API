@@ -96,28 +96,22 @@ formProductoEl.addEventListener("submit", function (evento) {
   formProductoEl.reset();
 });
 
-// Delegación de eventos para los botones de eliminar
+// Delegación de eventos para los botones de la lista (editar y eliminar)
 listaProductosEl.addEventListener("click", function (evento) {
-  if (evento.target.classList.contains("btn-eliminar")) {
-    const id = Number(evento.target.dataset.id);
-    const confirmar = confirm("¿Seguro que deseas eliminar este producto?");
+  const id = Number(evento.target.dataset.id);
 
+  if (evento.target.classList.contains("btn-eliminar")) {
+    const confirmar = confirm("¿Seguro que deseas eliminar este producto?");
     if (confirmar) {
       eliminarProducto(id);
     }
   }
-});
 
-// Delegación de eventos para los botones de editar
-listaProductosEl.addEventListener("click", function (evento) {
   if (evento.target.classList.contains("btn-editar")) {
-    const id = Number(evento.target.dataset.id);
     const producto = productos.find(producto => producto.id === id);
-
     inputNombreEl.value = producto.nombre;
     inputPrecioEl.value = producto.precio;
     inputCantidadEl.value = producto.cantidad;
-
     idEnEdicion = id;
   }
 });
