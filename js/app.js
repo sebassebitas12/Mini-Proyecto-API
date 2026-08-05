@@ -52,6 +52,19 @@ function eliminarProducto(id) {
   renderizarProductos();
 }
 
+// Actualiza los datos de un producto existente
+function actualizarProducto(id, nombre, precio, cantidad) {
+  const producto = productos.find(producto => producto.id === id);
+
+  if (producto) {
+    producto.nombre = nombre;
+    producto.precio = precio;
+    producto.cantidad = cantidad;
+  }
+
+  renderizarProductos();
+}
+
 // Captura el envío del formulario para registrar un producto
 formProductoEl.addEventListener("submit", function (evento) {
   evento.preventDefault();
