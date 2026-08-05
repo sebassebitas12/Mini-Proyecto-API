@@ -6,3 +6,16 @@ let productos = [
 ];
 // Selección de elementos del DOM
 const listaProductosEl = document.getElementById("lista-productos");
+
+// Renderiza la lista de productos en pantalla
+function renderizarProductos() {
+  listaProductosEl.innerHTML = "";
+
+  productos.forEach(producto => {
+    const li = document.createElement("li");
+    li.textContent = `${producto.nombre} - ₡${producto.precio} (Cantidad: ${producto.cantidad})`;
+    listaProductosEl.appendChild(li);
+  });
+}
+
+renderizarProductos();
